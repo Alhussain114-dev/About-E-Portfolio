@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ultimate Guide to E-Portfolios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== 1. THEME VARIABLES — edit colors, fonts, spacing here ===== */
+:root{
+  --bg:#0B132B; --text:#F4F4F9; --muted:rgba(244,244,249,.72); --accent:#F4B41A;
+  --glass-bg:rgba(255,255,255,.05); --glass-border:rgba(255,255,255,.1); --blur:blur(10px);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --radius:16px; --s-1:8px; --s-2:16px; --s-3:24px; --s-4:48px; --s-5:96px; --max:1200px;
+}
+
+/* ===== 2. BASE / IFRAME-READY RESET ===== */
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;padding:0;overflow-x:hidden;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.accent{color:var(--accent)}
+.glass{background:var(--glass-bg);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-border);border-radius:var(--radius)}
+.wrap{max-width:var(--max);margin:0 auto;padding:var(--s-5) var(--s-3)}
+.title{font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin-bottom:var(--s-4)}
+.title::after{content:"";display:block;width:64px;height:4px;background:var(--accent);border-radius:2px;margin:var(--s-2) auto 0}
+.fade{animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== 3. HERO ===== */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:var(--s-5) var(--s-3);
+  background:radial-gradient(circle at 20% 20%,rgba(244,180,26,.14),transparent 45%),radial-gradient(circle at 80% 70%,rgba(91,110,225,.18),transparent 50%)}
+.hero h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.1;font-weight:800;max-width:900px}
+.hero p{font-size:clamp(1rem,2.2vw,1.3rem);color:var(--muted);max-width:760px;margin-top:var(--s-3)}
+.scroll{position:absolute;left:50%;bottom:24px;margin-left:-24px;width:48px;height:48px;display:grid;place-items:center;color:var(--accent);font-size:1.6rem;text-decoration:none}
+.scroll i{animation:bounce 1.8s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+/* ===== 4. FLIP CARDS ===== */
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-2)}
+.flip{perspective:1000px;height:240px;cursor:pointer}
+.flip-inner{position:relative;height:100%;transition:transform .6s ease;transform-style:preserve-3d}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-2);padding:var(--s-3);text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face i{font-size:2rem;color:var(--accent)}
+.face h3{font-size:1.05rem}
+.back{transform:rotateY(180deg);font-size:.92rem;color:var(--muted);border-color:rgba(244,180,26,.5)}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+@media(hover:hover){.flip:hover .flip-inner{transform:rotateY(180deg)}}
+
+/* ===== 5. TABS ===== */
+.tablist{display:flex;gap:var(--s-1);overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:var(--s-1);scrollbar-width:thin}
+.tablist>:first-child{margin-left:auto}.tablist>:last-child{margin-right:auto}
+.tab{flex:0 0 auto;padding:12px 28px;border-radius:999px;border:1px solid var(--glass-border);background:var(--glass-bg);color:var(--text);font:600 1rem var(--font);cursor:pointer;transition:background .3s,color .3s}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.tabpanel{max-width:800px;margin:var(--s-3) auto 0;padding:var(--s-4) var(--s-3)}
+.tabpanel h3{color:var(--accent);margin-bottom:var(--s-1);font-size:1.4rem}
+.tabpanel p{color:var(--muted)}
+
+/* ===== 6. ACCORDION + shared toggle button (.trig) and +/- icon (.pm) ===== */
+.acc{max-width:800px;margin:0 auto;display:grid;gap:var(--s-2)}
+.trig{display:flex;align-items:center;gap:var(--s-2);width:100%;padding:var(--s-3);background:none;border:0;color:inherit;font:600 1.1rem var(--font);text-align:left;cursor:pointer}
+.trig .label{flex:1}
+.pm{position:relative;width:18px;height:18px;flex:none;transition:transform .3s}
+.pm::before,.pm::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:var(--accent);border-radius:1px;transition:transform .3s,opacity .3s}
+.pm::after{transform:rotate(90deg)}
+.trig[aria-expanded="true"] .pm{transform:rotate(180deg)}
+.trig[aria-expanded="true"] .pm::after{transform:rotate(0);opacity:0}
+.panel{padding:0 var(--s-3) var(--s-3);color:var(--muted)}
+
+/* ===== 7. TIMELINE ===== */
+.tl{position:relative;max-width:900px;margin:0 auto}
+.tl::before,.tl-fill{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:var(--glass-border);border-radius:2px}
+.tl-fill{background:var(--accent);transform:translateX(-50%) scaleY(var(--p,0));transform-origin:top;transition:transform .5s ease;z-index:1}
+.node{position:relative;width:50%;padding:0 40px 40px 0}
+.node:nth-child(even){margin-left:50%;padding:0 0 40px 40px}
+.node:last-child{padding-bottom:0}
+.dot{position:absolute;top:26px;right:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:3px solid var(--glass-border);z-index:2;transition:background .4s,border-color .4s,transform .4s}
+.node:nth-child(even) .dot{right:auto;left:-11px}
+.node.active .dot{background:var(--accent);border-color:var(--accent);transform:scale(1.15)}
+.tcard{opacity:.45;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.node.active .tcard{opacity:1;transform:none}
+.num{color:var(--accent);font-weight:800}
+.panel ul{display:grid;gap:var(--s-1)}
+.panel li{padding-left:22px;position:relative}
+.panel li::before{content:"\2022";color:var(--accent);position:absolute;left:4px}
+
+/* ===== 8. UTILITIES: BACK TO TOP + FOOTER ===== */
+.btt{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--bg);text-decoration:none;font-size:1.1rem;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s;z-index:10}
+.btt.show{opacity:1;visibility:visible;transform:none}
+footer{text-align:center;color:var(--muted);padding:var(--s-4) var(--s-3);font-size:.9rem;border-top:1px solid var(--glass-border)}
+
+/* ===== 9. RESPONSIVE ===== */
+@media(max-width:1000px){.grid5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+  .grid5{grid-template-columns:1fr}
+  .wrap{padding:var(--s-4) var(--s-2)}
+  .tl::before,.tl-fill{left:20px}
+  .node,.node:nth-child(even){width:100%;margin-left:0;padding:0 0 32px 52px}
+  .dot,.node:nth-child(even) .dot{left:9px;right:auto}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<!-- SECTION 1: HERO — edit title and subtitle here -->
+<header class="hero" id="hero">
+  <h1>The Ultimate Guide to <span class="accent">E-Portfolios</span></h1>
+  <p>An E-Portfolio is a dynamic, digital collection of artifacts—such as documents, images, videos, and reflections—that demonstrates a person’s learning journey, skills, and achievements over time.</p>
+  <a class="scroll" href="#characteristics" aria-label="Scroll down to Key Characteristics"><i class="fa-solid fa-chevron-down"></i></a>
+</header>
+
+<!-- SECTION 2: KEY CHARACTERISTICS — front = icon + title, back = one-sentence description -->
+<section id="characteristics"><div class="wrap">
+  <h2 class="title">Key Characteristics</h2>
+  <div class="grid5">
+    <div class="flip" tabindex="0" role="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="face glass"><i class="fa-solid fa-photo-film"></i><h3>Digital &amp; Multimedia</h3></div>
+        <div class="face back glass"><p>Artifacts live online in many formats, from text and images to audio and video.</p></div>
+      </div>
+    </div>
+    <div class="flip" tabindex="0" role="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="face glass"><i class="fa-solid fa-bullseye"></i><h3>Purposeful</h3></div>
+        <div class="face back glass"><p>Every artifact is chosen to serve a clear goal: tracking learning or showcasing achievements.</p></div>
+      </div>
+    </div>
+    <div class="flip" tabindex="0" role="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="face glass"><i class="fa-solid fa-lightbulb"></i><h3>Reflective</h3></div>
+        <div class="face back glass"><p>Learners think critically about their process and products, turning work into insight.</p></div>
+      </div>
+    </div>
+    <div class="flip" tabindex="0" role="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="face glass"><i class="fa-solid fa-rotate"></i><h3>Dynamic</h3></div>
+        <div class="face back glass"><p>It grows and evolves over time as new work and goals are added.</p></div>
+      </div>
+    </div>
+    <div class="flip" tabindex="0" role="button" aria-pressed="false">
+      <div class="flip-inner">
+        <div class="face glass"><i class="fa-solid fa-universal-access"></i><h3>Accessible</h3></div>
+        <div class="face back glass"><p>Stored online, it can be reached, reviewed, and shared by learners, instructors, and chosen audiences.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SECTION 3: TYPES OF E-PORTFOLIOS (tabs) — edit the text inside each tabpanel -->
+<section id="types"><div class="wrap">
+  <h2 class="title">Types of E-Portfolios</h2>
+  <div class="tablist" role="tablist" aria-label="Types of E-Portfolios">
+    <button class="tab" role="tab" id="tab-learning" aria-selected="true" aria-controls="panel-learning">Learning</button>
+    <button class="tab" role="tab" id="tab-assessment" aria-selected="false" aria-controls="panel-assessment" tabindex="-1">Assessment</button>
+    <button class="tab" role="tab" id="tab-showcase" aria-selected="false" aria-controls="panel-showcase" tabindex="-1">Showcase</button>
+    <button class="tab" role="tab" id="tab-hybrid" aria-selected="false" aria-controls="panel-hybrid" tabindex="-1">Hybrid</button>
+  </div>
+  <div class="tabpanel glass" role="tabpanel" id="panel-learning" aria-labelledby="tab-learning" tabindex="0">
+    <h3>Learning (Developmental) E-Portfolio</h3>
+    <p>Tracks student progress and the process of learning. Drafts, notes, and reflections are collected over time so learners can see how their understanding develops. This course’s E-Portfolio is built on this Developmental model.</p>
+  </div>
+  <div class="tabpanel glass" role="tabpanel" id="panel-assessment" aria-labelledby="tab-assessment" tabindex="0" hidden>
+    <h3>Assessment E-Portfolio</h3>
+    <p>Provides learning data. It documents student work so the instructor can oversee it, analyze learner performance, and deliver instruction in a supportive environment that helps learners overcome difficulties.</p>
+  </div>
+  <div class="tabpanel glass" role="tabpanel" id="panel-showcase" aria-labelledby="tab-showcase" tabindex="0" hidden>
+    <h3>Showcase E-Portfolio</h3>
+    <p>Showcases achievements through a visually appealing presentation of completed assessments. It enhances the audience’s experience and highlights the skills and knowledge gained.</p>
+  </div>
+  <div class="tabpanel glass" role="tabpanel" id="panel-hybrid" aria-labelledby="tab-hybrid" tabindex="0" hidden>
+    <h3>Hybrid E-Portfolio</h3>
+    <p>Combines learning, assessment, and showcase purposes in a single portfolio, so the same artifacts can document growth, supply learning data, and present achievements to different audiences.</p>
+  </div>
+</div></section>
+
+<!-- SECTION 4: WHY USE AN E-PORTFOLIO? (accordion, one open at a time) -->
+<section id="why"><div class="wrap">
+  <h2 class="title">Why Use an E-Portfolio?</h2>
+  <div class="acc" id="accordion">
+    <div class="glass">
+      <h3><button class="trig" aria-expanded="true" aria-controls="acc1"><span class="label">Promotes Deep Learning</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel fade" id="acc1"><p>Reflecting on the learning process and the artifacts produced moves learners from memorizing to understanding, and gives instructors data to support them through difficulties.</p></div>
+    </div>
+    <div class="glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="acc2"><span class="label">Demonstrates Growth</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="acc2" hidden><p>Because work is collected over time, the portfolio shows overall growth, so judgement about progress is purposeful rather than based on a single snapshot.</p></div>
+    </div>
+    <div class="glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="acc3"><span class="label">Fosters Digital Literacy</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="acc3" hidden><p>Selecting, organizing, and publishing artifacts builds practical skills with digital tools and creates a long-term electronic record preserved as a reference of the learner’s work.</p></div>
+    </div>
+    <div class="glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="acc4"><span class="label">Enhances Employability</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="acc4" hidden><p>It strengthens the learner’s overall profile, showcasing the skills and knowledge gained as shareable evidence for employers, institutions, and peers.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SECTION 5: METHODS TO ENGAGE AN AUDIENCE (scroll timeline) — edit bullets inside each .panel -->
+<section id="methods"><div class="wrap">
+  <h2 class="title">Methods to Engage an Audience</h2>
+  <ol class="tl">
+    <div class="tl-fill" aria-hidden="true"></div>
+    <li class="node"><span class="dot" aria-hidden="true"></span><div class="tcard glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="n1"><span class="num">01</span><span class="label">Storytelling</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="n1" hidden><ul><li>Frame artifacts as a journey with a start, a challenge, and an outcome.</li><li>Use short narrative captions for each piece.</li><li>Link every artifact to a learning goal.</li></ul></div>
+    </div></li>
+    <li class="node"><span class="dot" aria-hidden="true"></span><div class="tcard glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="n2"><span class="num">02</span><span class="label">Multimedia</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="n2" hidden><ul><li>Mix text, images, audio, and video.</li><li>Add alt text and captions so everyone can access the content.</li><li>Keep a consistent layout while varying formats.</li></ul></div>
+    </div></li>
+    <li class="node"><span class="dot" aria-hidden="true"></span><div class="tcard glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="n3"><span class="num">03</span><span class="label">Interactivity</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="n3" hidden><ul><li>Use tabs, flip cards, and expandable sections.</li><li>Let viewers choose their own path through the work.</li><li>Keep controls keyboard- and touch-friendly.</li></ul></div>
+    </div></li>
+    <li class="node"><span class="dot" aria-hidden="true"></span><div class="tcard glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="n4"><span class="num">04</span><span class="label">Audience-Centric</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="n4" hidden><ul><li>Identify who will view it: instructors, peers, or employers.</li><li>Tailor tone, depth, and navigation to them.</li><li>Lead with what matters most to that audience.</li></ul></div>
+    </div></li>
+    <li class="node"><span class="dot" aria-hidden="true"></span><div class="tcard glass">
+      <h3><button class="trig" aria-expanded="false" aria-controls="n5"><span class="num">05</span><span class="label">Feedback</span><span class="pm" aria-hidden="true"></span></button></h3>
+      <div class="panel" id="n5" hidden><ul><li>Invite comments, ratings, or short surveys.</li><li>Respond and revise based on what you learn.</li><li>Record improvements as part of your reflection.</li></ul></div>
+    </div></li>
+  </ol>
+</div></section>
+
+<!-- FOOTER — edit text here -->
+<footer>Purpose: provide learning data and showcase achievements &middot; Type: Developmental E-Portfolio</footer>
+
+<!-- SECTION 6: BACK TO TOP BUTTON -->
+<a class="btt" id="btt" href="#top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></a>
+
+<script>
+/* ===== JAVASCRIPT (vanilla) ===== */
+(function(){
+'use strict';
+var $=function(s,c){return(c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+/* Shared: open/close a toggle button and its panel (fade via opacity/transform) */
+function setOpen(btn,open){
+  var p=document.getElementById(btn.getAttribute('aria-controls'));
+  btn.setAttribute('aria-expanded',String(open));
+  p.hidden=!open;
+  if(open){p.classList.remove('fade');void p.offsetWidth;p.classList.add('fade');}
+}
+
+/* Section 2: flip cards — hover on desktop (CSS), tap on touch, Enter/Space on keyboard */
+var canHover=window.matchMedia('(hover:hover)').matches;
+$$('.flip').forEach(function(c){
+  function toggle(){c.setAttribute('aria-pressed',String(c.classList.toggle('flipped')));}
+  c.addEventListener('click',function(){if(!canHover)toggle();});
+  c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+});
+
+/* Section 3: tabs with aria-selected + arrow-key navigation */
+var tabs=$$('[role="tab"]');
+function selectTab(t,focus){
+  tabs.forEach(function(x){
+    var on=x===t, p=document.getElementById(x.getAttribute('aria-controls'));
+    x.setAttribute('aria-selected',String(on));
+    x.tabIndex=on?0:-1;
+    p.hidden=!on;
+    if(on){p.classList.remove('fade');void p.offsetWidth;p.classList.add('fade');}
+  });
+  if(focus)t.focus();
+}
+tabs.forEach(function(t){t.addEventListener('click',function(){selectTab(t,false);});});
+$('.tablist').addEventListener('keydown',function(e){
+  var i=tabs.indexOf(document.activeElement); if(i<0)return;
+  var map={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1};
+  if(map[e.key]===undefined)return;
+  e.preventDefault(); selectTab(tabs[map[e.key]],true);
+});
+
+/* Section 4: accordion — only one item open at a time */
+var accBtns=$$('#accordion .trig');
+accBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var wasOpen=b.getAttribute('aria-expanded')==='true';
+    accBtns.forEach(function(o){setOpen(o,false);});
+    setOpen(b,!wasOpen);
+  });
+});
+
+/* Section 5: timeline — IntersectionObserver fills the central line */
+var tl=$('.tl'), fill=$('.tl-fill'), nodes=$$('.node',tl);
+function updateFill(){
+  var act=nodes.filter(function(n){return n.classList.contains('active');}).pop(), p=0;
+  if(act){var d=$('.dot',act).getBoundingClientRect();p=(d.top+d.height/2-tl.getBoundingClientRect().top)/tl.offsetHeight;}
+  fill.style.setProperty('--p',Math.min(Math.max(p,0),1));
+}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){e.target.classList.toggle('active',e.isIntersecting||e.boundingClientRect.top<0);});
+    updateFill();
+  },{rootMargin:'0px 0px -40% 0px'});
+  nodes.forEach(function(n){io.observe(n);});
+}else{nodes.forEach(function(n){n.classList.add('active');});updateFill();}
+$$('.node .trig').forEach(function(b){
+  b.addEventListener('click',function(){setOpen(b,b.getAttribute('aria-expanded')!=='true');updateFill();});
+});
+
+/* Section 6: back-to-top button appears after 300px of scrolling */
+var btt=$('#btt'), ticking=false;
+window.addEventListener('scroll',function(){
+  if(ticking)return; ticking=true;
+  requestAnimationFrame(function(){btt.classList.toggle('show',window.scrollY>300);ticking=false;});
+},{passive:true});
+})();
+</script>
+</body>
+</html>
